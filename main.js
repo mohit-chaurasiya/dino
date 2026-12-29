@@ -1,7 +1,8 @@
+const { screen } = require("./config");
 const { createGame } = require("./game");
 
 const main = () => {
-  const game = createGame();
+  const game = createGame(screen);
 
   while (game.running()) {
     game.update();

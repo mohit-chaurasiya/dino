@@ -1,13 +1,16 @@
 const getRandomIntegerInRange = (min, max) => {
-  return Math.random() * (max - min) + min;
+  return Math.floor(Math.random() * (max - min) + min);
 };
-const checkCollisionRecs = (rec1, rec2) => {
-  const isTouchingLeft = rec1.x + rec1.width >= rec2.x;
-  const isTouchingRight = rec1.x <= rec2.x + rec2.width;
-  const isTouchingUp = rec1.y + rec1.height >= rec2.y;
-  const isTouchingDown = rec1.y <= rec2.y + rec2.height;
 
-  return isTouchingDown && isTouchingUp && isTouchingLeft && isTouchingRight;
+const checkCollisionRecs = (rec1, rec2) => {
+  const left = rec1.x + rec1.width > rec2.x;
+  const right = rec1.x < rec2.x + rec2.width;
+  const up = rec1.y + rec1.height > rec2.y;
+  const down = rec1.y < rec2.y + rec2.height;
+
+  const collision = [down, left, right, up];
+
+  return collision.every((e) => e);
 };
 
 const getDimension = (entity) => {

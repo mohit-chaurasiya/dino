@@ -1,6 +1,6 @@
 const r = require("raylib");
 const { createGround } = require("./ground");
-const { createDino } = require("./dino");
+const { makeDino } = require("./dino");
 const { createObstacle } = require("./obstacle");
 const { makeGameOver } = require("./gameOver");
 
@@ -12,19 +12,14 @@ const initializeWindow = (screen) => {
 
 const update = (dino, obstacle, gameOver, gravity) => {
   const dt = r.GetFrameTime();
-  const isJumpRequested = [
-    r.IsKeyPressed(r.KEY_SPACE),
-    r.IsKeyPressed(r.KEY_UP),
-    r.IsKeyPressed(r.KEY_W),
-  ].some(Boolean);
-
-  gameOver.update(dino, obstacle);
+  const jumpKeys = [r.KEY_SPACE, r.KEY_UP, r.KEY_W];
 
   if (gameOver.get()) return;
-  if (isJumpRequested) dino.jump();
+  if (jumpKeys.some(r.IsKeyPressed)) dino.jump();
 
   dino.update(gravity, dt);
   obstacle.update();
+  gameOver.update(dino, obstacle);
 };
 
 const draw = (dino, ground, obstacle, gameOver) => {
@@ -39,19 +34,12 @@ const draw = (dino, ground, obstacle, gameOver) => {
   r.EndDrawing();
 };
 
-const createGame = (options = {}) => {
-  const screen = {
-    width: options.width || 800,
-    height: options.height || 700,
-    fps: options.fps || 120,
-    title: options.title || "Dino Game",
-  };
-
-  const GRAVITY = { x: 0, y: options.gravity || 1260 };
+const createGame = (screen) => {
+  const GRAVITY = screen.gravity;
 
   const ground = createGround(screen);
   const gameOver = makeGameOver(screen);
-  const dino = createDino(ground);
+  const dino = makeDino(ground);
   const obstacle = createObstacle(ground);
 
   initializeWindow(screen);

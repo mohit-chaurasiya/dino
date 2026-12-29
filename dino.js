@@ -1,16 +1,18 @@
 const r = require("raylib");
 const { checkCollisionRecs, getDimension } = require("./geometry");
+const { dino } = require("./config");
 
 const create = (ground) => {
-  const height = 48;
+  const { height, width, color, pos } = dino;
   const y = ground.pointAbove(height);
+  pos.y = y;
 
   return {
+    pos,
+    color,
+    width,
     height,
-    width: 36,
-    color: r.LIME,
     isJumping: false,
-    pos: { x: 60, y },
     velocity: { x: 0, y: 0 },
     jumpVelocity: { x: 0, y: -500 },
   };
@@ -33,9 +35,8 @@ const draw = (dino) => {
 };
 
 const resetDino = (dino, ground) => {
-  const { velocity, pos, height } = dino;
-  velocity.x = 0;
-  velocity.y = 0;
+  const { pos, height } = dino;
+  dino.velocity = { x: 0, y: 0 };
   pos.y = ground.pointAbove(height);
   dino.isJumping = false;
 };
@@ -65,12 +66,11 @@ const update = (dino, ground, gravity, dt) => {
   if (dino.isJumping) updateVelocity(velocity, gravity, dt);
 
   updatePosition(pos, velocity, dt);
-  const dinoBelow = pos.y + height;
 
-  if (ground.isBelow(dinoBelow)) resetDino(dino, ground);
+  if (ground.isBelow(pos.y + height)) resetDino(dino, ground);
 };
 
-const createDino = (ground) => {
+const makeDino = (ground) => {
   const dino = create(ground);
 
   return {
@@ -90,5 +90,5 @@ const createDino = (ground) => {
 };
 
 module.exports = {
-  createDino,
+  makeDino,
 };

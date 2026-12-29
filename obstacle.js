@@ -1,14 +1,16 @@
 const r = require("raylib");
 const { getRandomIntegerInRange, getDimension } = require("./geometry");
+const { obstacle } = require("./config");
 
-const create = (ground, height, width, x) => {
+const create = (ground, height, width, pos) => {
   const y = ground.pointAbove(height);
+  pos.y = y;
 
   return {
     height,
     width,
     color: r.MAROON,
-    pos: { x, y },
+    pos,
     velocity: { x: 2, y: 0 },
   };
 };
@@ -32,13 +34,14 @@ const respawnObstacle = (obstacles, ground) => {
   const width = getRandomIntegerInRange(16, 48);
   const height = getRandomIntegerInRange(16, 48);
   const x = getRandomIntegerInRange(800, 850);
+  const pos = { x };
 
-  const obstacle = create(ground, height, width, x);
+  const obstacle = create(ground, height, width, pos);
 
   obstacles.push(obstacle);
 };
 
-const update = (obstacles, ground) => {
+const update = (obstacles, ground, dt) => {
   obstacles.forEach((obstacle) => moveObstacles(obstacle));
 
   const lastObstaclePosX = obstacles.at(-1).pos.x;
@@ -49,12 +52,8 @@ const update = (obstacles, ground) => {
 };
 
 const createObstacle = (ground) => {
-  const height = 48;
-  const width = 24;
-  const x = 600;
-
-  const obstacle = create(ground, height, width, x);
-  const obstacles = [obstacle];
+  const { height, width, pos } = obstacle;
+  const obstacles = [create(ground, height, width, pos)];
 
   return {
     draw: function () {

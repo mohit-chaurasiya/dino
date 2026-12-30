@@ -34,7 +34,7 @@ const draw = (dino) => {
   r.DrawRectangleRec(dimension, dino.color);
 };
 
-const resetDino = (dino, ground) => {
+const reset = (dino, ground) => {
   const { pos, height } = dino;
   dino.velocity = { x: 0, y: 0 };
   pos.y = ground.pointAbove(height);
@@ -67,7 +67,7 @@ const update = (dino, ground, gravity, dt) => {
 
   updatePosition(pos, velocity, dt);
 
-  if (ground.isBelow(pos.y + height)) resetDino(dino, ground);
+  if (ground.isBelow(pos.y + height)) reset(dino, ground);
 };
 
 const makeDino = (ground) => {
@@ -85,6 +85,9 @@ const makeDino = (ground) => {
     },
     hasObstacleCollided: function (obsatcles) {
       return hasObstacleCollided(dino, obsatcles);
+    },
+    reset: function () {
+      reset(dino, ground);
     },
   };
 };

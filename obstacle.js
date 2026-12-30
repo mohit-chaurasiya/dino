@@ -41,7 +41,7 @@ const respawnObstacle = (obstacles, ground) => {
   obstacles.push(obstacle);
 };
 
-const update = (obstacles, ground, dt) => {
+const update = (obstacles, ground) => {
   obstacles.forEach((obstacle) => moveObstacles(obstacle));
 
   const lastObstaclePosX = obstacles.at(-1).pos.x;
@@ -53,7 +53,7 @@ const update = (obstacles, ground, dt) => {
 
 const createObstacle = (ground) => {
   const { height, width, pos } = obstacle;
-  const obstacles = [create(ground, height, width, pos)];
+  let obstacles = [create(ground, height, width, pos)];
 
   return {
     draw: function () {
@@ -64,8 +64,13 @@ const createObstacle = (ground) => {
       update(obstacles, ground);
     },
 
+    reset: function () {
+      pos.x = 810;
+      obstacles = [create(ground, height, width, pos)];
+    },
+
     get: function () {
-      return [...obstacles];
+      return obstacles;
     },
   };
 };

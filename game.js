@@ -10,9 +10,18 @@ const initializeWindow = (screen) => {
   r.SetTargetFPS(screen.fps);
 };
 
+const restartGame = (dino, obstacle, gameState) => {
+  dino.reset();
+  obstacle.reset();
+  gameState.reset();
+};
+
 const update = (dino, obstacle, gameState, gravity) => {
   const dt = r.GetFrameTime();
   const jumpKeys = [r.KEY_SPACE, r.KEY_UP, r.KEY_W];
+
+  if (gameState.get().gameOver && r.IsKeyPressed(r.KEY_R))
+    restartGame(dino, obstacle, gameState);
 
   if (gameState.get().gameOver) return;
   if (jumpKeys.some(r.IsKeyPressed)) dino.jump();

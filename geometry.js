@@ -10,7 +10,7 @@ const checkCollisionRecs = (rec1, rec2) => {
 
   const collision = [down, left, right, up];
 
-  return collision.every((e) => e);
+  return collision.every((direction) => direction);
 };
 
 const getDimension = (entity) => {

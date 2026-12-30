@@ -1,8 +1,8 @@
 const r = require("raylib");
 
 const screen = {
-  height: 800,
-  width: 700,
+  height: 700,
+  width: 800,
   fps: 120,
   title: "Dino Game",
   gravity: { x: 0, y: 1260 },

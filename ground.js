@@ -2,7 +2,7 @@ const r = require("raylib");
 
 const draw = (x, y, width) => r.DrawLine(x, y, width, y, r.BLACK);
 
-const createGround = ({ width, height }) => {
+const makeGround = ({ width, height }) => {
   const y = height * 0.65;
   const x = 0;
 
@@ -21,4 +21,4 @@ const createGround = ({ width, height }) => {
   };
 };
 
-module.exports = { createGround };
+module.exports = { makeGround };

@@ -1,27 +1,28 @@
 const r = require("raylib");
 const { checkCollisionRecs, getDimension } = require("./geometry");
 const { dino } = require("./config");
+const { createVector } = require("./vector");
 
 const create = (ground) => {
   const { height, width, color, pos } = dino;
   const y = ground.pointAbove(height);
-  pos.y = y;
 
   return {
-    pos,
     color,
     width,
     height,
     isJumping: false,
-    velocity: { x: 0, y: 0 },
-    jumpVelocity: { x: 0, y: -500 },
+    isCrouching: false,
+    pos: createVector(pos.x, y),
+    velocity: createVector(0, 0),
+    jumpVelocity: createVector(0, -500),
   };
 };
 
-const hasObstacleCollided = (dino, obsatcles) => {
+const hasObstacleCollided = (dino, obstacles) => {
   const dinoDimension = getDimension(dino);
 
-  for (const obstacle of obsatcles) {
+  for (const obstacle of obstacles) {
     const obstacleDimension = getDimension(obstacle);
     if (checkCollisionRecs(dinoDimension, obstacleDimension)) return true;
   }
@@ -34,40 +35,46 @@ const draw = (dino) => {
   r.DrawRectangleRec(dimension, dino.color);
 };
 
-const reset = (dino, ground) => {
-  const { pos, height } = dino;
-  dino.velocity = { x: 0, y: 0 };
-  pos.y = ground.pointAbove(height);
+const stand = (dino, ground) => {
+  const { x } = dino.pos.get();
+
+  if (dino.isJumping) return;
+  dino.isCrouching = false;
+  dino.height = 48;
+  dino.pos = createVector(x, ground.pointAbove(dino.height));
+};
+
+const crouch = (dino, ground) => {
+  const { x } = dino.pos.get();
+
+  if (dino.isJumping) return;
+  dino.isCrouching = true;
+  dino.height = 24;
+  dino.pos = createVector(x, ground.pointAbove(dino.height));
+};
+
+const reset = (dino) => {
+  dino.height = 48;
   dino.isJumping = false;
+  dino.velocity.copy();
+  dino.pos.copy();
 };
 
 const jump = (dino) => {
-  const { velocity, jumpVelocity } = dino;
   if (dino.isJumping) return;
 
+  dino.isCrouching = false;
   dino.isJumping = true;
-  velocity.x += jumpVelocity.x;
-  velocity.y += jumpVelocity.y;
-};
-
-const updateVelocity = (velocity, gravity, dt) => {
-  velocity.x += gravity.x * dt;
-  velocity.y += gravity.y * dt;
-};
-
-const updatePosition = (pos, velocity, dt) => {
-  pos.x += velocity.x * dt;
-  pos.y += velocity.y * dt;
+  dino.velocity.add(dino.jumpVelocity);
 };
 
 const update = (dino, ground, gravity, dt) => {
-  const { velocity, pos, height } = dino;
+  if (dino.isJumping) dino.velocity.add(gravity.scale(dt));
 
-  if (dino.isJumping) updateVelocity(velocity, gravity, dt);
+  dino.pos.add(dino.velocity.scale(dt));
+  const { y } = dino.pos.get();
 
-  updatePosition(pos, velocity, dt);
-
-  if (ground.isBelow(pos.y + height)) reset(dino, ground);
+  if (ground.isBelow(y + dino.height)) reset(dino, ground);
 };
 
 const makeDino = (ground) => {
@@ -80,18 +87,22 @@ const makeDino = (ground) => {
     jump: function () {
       jump(dino);
     },
+    crouch: function () {
+      crouch(dino, ground);
+    },
+    stand: function () {
+      stand(dino, ground);
+    },
     update: function (gravity, dt) {
       update(dino, ground, gravity, dt);
     },
-    hasObstacleCollided: function (obsatcles) {
-      return hasObstacleCollided(dino, obsatcles);
+    hasObstacleCollided: function (obstacles) {
+      return hasObstacleCollided(dino, obstacles);
     },
     reset: function () {
-      reset(dino, ground);
+      stand(dino, ground);
     },
   };
 };
 
-module.exports = {
-  makeDino,
-};
+module.exports = { makeDino };

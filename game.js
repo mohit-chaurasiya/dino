@@ -3,6 +3,7 @@ const { createGround } = require("./ground");
 const { makeDino } = require("./dino");
 const { createObstacle } = require("./obstacle");
 const { makeGameStats } = require("./gameStates");
+const { createVector } = require("./vector");
 
 const initializeWindow = (screen) => {
   r.SetTraceLogLevel(r.LOG_NONE);
@@ -25,6 +26,8 @@ const update = (dino, obstacle, gameState, gravity) => {
 
   if (gameState.get().gameOver) return;
   if (jumpKeys.some(r.IsKeyPressed)) dino.jump();
+  if (r.IsKeyPressed(r.KEY_DOWN)) dino.crouch();
+  if (r.IsKeyReleased(r.KEY_DOWN)) dino.stand();
 
   dino.update(gravity, dt);
   obstacle.update();
@@ -44,7 +47,8 @@ const draw = (dino, ground, obstacle, gameState) => {
 };
 
 const createGame = (screen) => {
-  const GRAVITY = screen.gravity;
+  const { gravity } = screen;
+  const GRAVITY = createVector(gravity.x, gravity.y);
 
   const ground = createGround(screen);
   const gameState = makeGameStats(screen);

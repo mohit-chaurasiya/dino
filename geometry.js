@@ -14,8 +14,8 @@ const checkCollisionRecs = (rec1, rec2) => {
 };
 
 const getDimension = (entity) => {
-  const { pos, width, height } = entity;
-  const { x, y } = pos;
+  const { width, height } = entity;
+  const { x, y } = entity.pos.get();
 
   return { x, y, width, height };
 };

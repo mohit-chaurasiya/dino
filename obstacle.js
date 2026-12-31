@@ -54,7 +54,7 @@ const update = (obstacles, ground) => {
   if (firstObstaclePosX < -50) removeOldObstacle(obstacles);
 };
 
-const createObstacle = (ground) => {
+const makeObstacle = (ground) => {
   const { height, width, pos } = obstacle;
   let obstacles = [create(ground, height, width, pos)];
 
@@ -76,4 +76,4 @@ const createObstacle = (ground) => {
   };
 };
 
-module.exports = { createObstacle };
+module.exports = { makeObstacle };

@@ -37,19 +37,19 @@ const draw = (dino) => {
 
 const stand = (dino, ground) => {
   const { x } = dino.pos.get();
-
   if (dino.isJumping) return;
-  dino.isCrouching = false;
+
   dino.height = 48;
+  dino.isCrouching = false;
   dino.pos = createVector(x, ground.pointAbove(dino.height));
 };
 
 const crouch = (dino, ground) => {
   const { x } = dino.pos.get();
-
   if (dino.isJumping) return;
-  dino.isCrouching = true;
+
   dino.height = 24;
+  dino.isCrouching = true;
   dino.pos = createVector(x, ground.pointAbove(dino.height));
 };
 

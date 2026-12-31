@@ -1,7 +1,7 @@
 const r = require("raylib");
 const { makeGround } = require("./ground");
 const { makeDino } = require("./dino");
-const { createObstacle } = require("./obstacle");
+const { makeObstacle } = require("./obstacle");
 const { makeGameStats } = require("./gameStates");
 const { createVector } = require("./vector");
 
@@ -53,7 +53,7 @@ const createGame = (screen) => {
   const ground = makeGround(screen);
   const gameState = makeGameStats(screen);
   const dino = makeDino(ground);
-  const obstacle = createObstacle(ground);
+  const obstacle = makeObstacle(ground);
 
   initializeWindow(screen);
 

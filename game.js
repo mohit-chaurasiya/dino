@@ -11,6 +11,10 @@ const initializeWindow = (screen) => {
   r.SetTargetFPS(screen.fps);
 };
 
+const loadTexture = () => {
+  return r.LoadTexture("./assests/dino.png");
+};
+
 const restartGame = (dino, obstacle, gameState) => {
   dino.reset();
   obstacle.reset();
@@ -50,12 +54,13 @@ const createGame = (screen) => {
   const { gravity } = screen;
   const GRAVITY = createVector(gravity.x, gravity.y);
 
-  const ground = makeGround(screen);
-  const gameState = makeGameStats(screen);
-  const dino = makeDino(ground);
-  const obstacle = makeObstacle(ground);
-
   initializeWindow(screen);
+
+  const texture = loadTexture();
+  const ground = makeGround(screen, texture);
+  const dino = makeDino(ground, texture);
+  const gameState = makeGameStats(screen);
+  const obstacle = makeObstacle(ground, texture);
 
   return {
     running: function () {

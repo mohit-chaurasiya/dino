@@ -69,12 +69,13 @@ const jump = (dino) => {
 };
 
 const update = (dino, ground, gravity, dt) => {
-  if (dino.isJumping) dino.velocity.add(gravity.scale(dt));
+  const { pos, velocity, isJumping, height } = dino;
 
-  dino.pos.add(dino.velocity.scale(dt));
-  const { y } = dino.pos.get();
+  if (isJumping) velocity.add(gravity.scale(dt));
+  pos.add(velocity.scale(dt));
 
-  if (ground.isBelow(y + dino.height)) reset(dino, ground);
+  const { y } = pos.get();
+  if (ground.isBelow(y + height)) reset(dino, ground);
 };
 
 const makeDino = (ground) => {

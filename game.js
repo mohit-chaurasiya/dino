@@ -24,7 +24,7 @@ const update = (dino, obstacle, gameState, gravity) => {
   if (gameState.get().gameOver && r.IsKeyPressed(r.KEY_R))
     restartGame(dino, obstacle, gameState);
 
-  if (gameState.get().gameOver) return;
+  if (gameState.get().isGameOver) return;
   if (jumpKeys.some(r.IsKeyPressed)) dino.jump();
   if (r.IsKeyPressed(r.KEY_DOWN)) dino.crouch();
   if (r.IsKeyReleased(r.KEY_DOWN)) dino.stand();

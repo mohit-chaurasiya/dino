@@ -7,27 +7,27 @@ const drawGameOver = (height, width) => {
 
 const makeGameStats = (screen) => {
   const { height, width } = screen;
-  let gameOver = false;
+  let isGameOver = false;
   let score = 0;
 
   return {
     draw: function () {
-      if (gameOver) drawGameOver(height, width);
+      if (isGameOver) drawGameOver(height, width);
       r.DrawText(`Score: ${Math.floor(score)}`, 600, 100, 24, r.GRAY);
     },
 
     update: function (dino, obstacle, dt) {
-      if (dino.hasObstacleCollided(obstacle.get())) gameOver = true;
+      if (dino.hasObstacleCollided(obstacle.get())) isGameOver = true;
       score = score + dt;
     },
 
     reset: function () {
-      gameOver = false;
+      isGameOver = false;
       score = 0;
     },
 
     get: function () {
-      return { gameOver };
+      return { isGameOver };
     },
   };
 };

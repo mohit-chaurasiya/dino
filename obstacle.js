@@ -15,10 +15,21 @@ const create = (ground, height, width, pos) => {
   };
 };
 
-const draw = (obstacles) => {
+const drawCactus = (dimension, texture) => {
+  r.DrawTexturePro(
+    texture,
+    { x: 1505, y: 220, width: 90, height: 200 },
+    dimension,
+    { x: 0, y: 0 },
+    0,
+    r.WHITE,
+  );
+};
+
+const draw = (obstacles, texture) => {
   obstacles.forEach((obstacle) => {
     const dimension = getDimension(obstacle);
-    r.DrawRectangleRec(dimension, obstacle.color);
+    drawCactus(dimension, texture);
   });
 };
 
@@ -54,13 +65,13 @@ const update = (obstacles, ground) => {
   if (firstObstaclePosX < -50) removeOldObstacle(obstacles);
 };
 
-const makeObstacle = (ground) => {
+const makeObstacle = (ground, texture) => {
   const { height, width, pos } = obstacle;
   let obstacles = [create(ground, height, width, pos)];
 
   return {
     draw: function () {
-      draw(obstacles);
+      draw(obstacles, texture);
     },
     update: function () {
       update(obstacles, ground);

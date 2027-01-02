@@ -25,7 +25,7 @@ const update = (dino, obstacle, gameState, gravity) => {
   const dt = r.GetFrameTime();
   const jumpKeys = [r.KEY_SPACE, r.KEY_UP, r.KEY_W];
 
-  if (gameState.get().gameOver && r.IsKeyPressed(r.KEY_R))
+  if (gameState.get().isGameOver && r.IsKeyPressed(r.KEY_R))
     restartGame(dino, obstacle, gameState);
 
   if (gameState.get().isGameOver) return;

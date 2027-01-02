@@ -9,7 +9,23 @@ const create = (ground, height, width, pos) => {
   return {
     height,
     width,
+    type: "cactus",
     color: r.MAROON,
+    pos: createVector(pos.x, y),
+    velocity: createVector(2, 0),
+  };
+};
+
+const createBird = (ground, pos) => {
+  const height = 40;
+  const width = 60;
+  const y = ground.pointAbove(height + 40);
+
+  return {
+    height,
+    width,
+    type: "bird",
+    color: r.BLUE,
     pos: createVector(pos.x, y),
     velocity: createVector(2, 0),
   };
@@ -26,10 +42,26 @@ const drawCactus = (dimension, texture) => {
   );
 };
 
-const draw = (obstacles, texture) => {
+const drawBird = (dimension, texture, birdFrames, frame) => {
+  r.DrawTexturePro(
+    texture,
+    birdFrames[frame],
+    dimension,
+    { x: 0, y: 0 },
+    0,
+    r.WHITE,
+  );
+};
+
+const draw = (obstacles, texture, birdframes, frame) => {
   obstacles.forEach((obstacle) => {
     const dimension = getDimension(obstacle);
-    drawCactus(dimension, texture);
+
+    if (obstacle.type === "bird") {
+      drawBird(dimension, texture, birdframes, frame);
+    } else {
+      drawCactus(dimension, texture);
+    }
   });
 };
 
@@ -48,12 +80,24 @@ const spawnObstacle = (obstacles, ground) => {
   const height = getRandomIntegerInRange(16, 48);
   const x = getRandomIntegerInRange(800, 850);
   const pos = { x };
-  const newObstacle = create(ground, height, width, pos);
+
+  const shouldSpawnBird = getRandomIntegerInRange(1, 5) === 1;
+
+  const newObstacle = shouldSpawnBird
+    ? createBird(ground, pos)
+    : create(ground, height, width, pos);
 
   obstacles.push(newObstacle);
 };
 
-const update = (obstacles, ground) => {
+const update = (obstacles, ground, animation) => {
+  animation.timer++;
+
+  if (animation.timer >= animation.interval) {
+    animation.frame = (animation.frame + 1) % 2;
+    animation.timer = 0;
+  }
+
   obstacles.forEach((obstacle) => {
     moveObstacle(obstacle);
   });
@@ -67,14 +111,20 @@ const update = (obstacles, ground) => {
 
 const makeObstacle = (ground, texture) => {
   const { height, width, pos } = obstacle;
+  const animation = { frame: 0, timer: 0, interval: 10 };
   let obstacles = [create(ground, height, width, pos)];
+
+  const birdFrames = [
+    { x: 1800, y: 253, width: 159, height: 86 },
+    { x: 1970, y: 260, width: 159, height: 86 },
+  ];
 
   return {
     draw: function () {
-      draw(obstacles, texture);
+      draw(obstacles, texture, birdFrames, animation.frame);
     },
     update: function () {
-      update(obstacles, ground);
+      update(obstacles, ground, animation);
     },
     reset: function () {
       pos.x = 810;
